@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinFlow — Elegant Daily Expense Tracker</title>
+  <!-- Google Fonts - Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background decorative glows -->
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon-wrapper">
+          <i data-lucide="wallet" class="logo-icon"></i>
+        </div>
+        <div class="logo-text">
+          <h1>FinFlow</h1>
+          <span class="logo-subtitle">Daily Expense Tracker</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="date-badge" id="currentDate">June 30, 2026</span>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid Layout -->
+    <div class="dashboard-grid">
+      
+      <!-- Top Row / Stats Cards -->
+      <section class="stats-section">
+        <!-- Card 1: Total Spent -->
+        <div class="stats-card highlight-card">
+          <div class="card-glow"></div>
+          <div class="card-header">
+            <span class="card-label">Total Spent</span>
+            <div class="card-icon-container">
+              <i data-lucide="trending-up"></i>
+            </div>
+          </div>
+          <div class="card-value" id="totalSpent">$0.00</div>
+          <div class="card-footer">
+            <span class="trend-text positive" id="trendText"><i data-lucide="info" class="trend-icon"></i> Start logging to see details</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Transactions -->
+        <div class="stats-card">
+          <div class="card-header">
+            <span class="card-label">Transactions</span>
+            <div class="card-icon-container">
+              <i data-lucide="receipt"></i>
+            </div>
+          </div>
+          <div class="card-value" id="transactionCount">0</div>
+          <div class="card-footer">
+            <span class="footer-subtext" id="transactionSubtext">No transactions logged</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Top Category -->
+        <div class="stats-card">
+          <div class="card-header">
+            <span class="card-label">Top Category</span>
+            <div class="card-icon-container">
+              <i data-lucide="pie-chart"></i>
+            </div>
+          </div>
+          <div class="card-value text-gradient" id="topCategory">None</div>
+          <div class="card-footer">
+            <span class="footer-subtext" id="topCategoryAmount">$0.00 spent</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Monthly Budget -->
+        <div class="stats-card budget-card">
+          <div class="card-header">
+            <span class="card-label">Monthly Budget</span>
+            <button class="edit-budget-btn" id="editBudgetBtn" title="Set Budget">
+              <i data-lucide="edit-3"></i>
+            </button>
+          </div>
+          <div class="budget-value-row">
+            <span class="card-value" id="monthlyBudgetVal">$1,000.00</span>
+          </div>
+          <div class="budget-progress-container">
+            <div class="budget-progress-bar" id="budgetProgressBar" style="width: 0%"></div>
+          </div>
+          <div class="card-footer budget-footer">
+            <span class="footer-subtext" id="budgetRemainingText">100% remaining</span>
+          </div>
+
+          <!-- Edit Budget Modal / Inline Overlay (Hidden by default) -->
+          <div class="budget-input-overlay" id="budgetOverlay">
+            <input type="number" id="newBudgetInput" min="1" placeholder="Enter budget limit">
+            <div class="overlay-btns">
+              <button class="btn-small save-btn" id="saveBudgetBtn"><i data-lucide="check"></i></button>
+              <button class="btn-small cancel-btn" id="cancelBudgetBtn"><i data-lucide="x"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Middle/Left Pane: Adding Expense Form & Visualization -->
+      <div class="dashboard-left-col">
+        
+        <!-- Interactive Add Expense Form -->
+        <section class="panel add-expense-panel">
+          <div class="panel-header">
+            <i data-lucide="plus-circle" class="panel-title-icon"></i>
+            <h2>Add New Expense</h2>
+          </div>
+          
+          <form id="expenseForm" class="expense-form">
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="amount">Amount ($)</label>
+                <div class="amount-input-wrapper">
+                  <span class="currency-symbol">$</span>
+                  <input type="number" id="amount" step="0.01" min="0.01" required placeholder="0.00">
+                </div>
+              </div>
+              
+              <div class="form-group flex-1">
+                <label for="category">Category</label>
+                <div class="custom-dropdown" id="categoryDropdown">
+                  <div class="dropdown-trigger" id="dropdownTrigger">
+                    <span class="trigger-text" id="dropdownTriggerText">Select category</span>
+                    <i data-lucide="chevron-down" class="trigger-arrow"></i>
+                  </div>
+                  <div class="dropdown-options-list" id="dropdownOptionsList">
+                    <div class="dropdown-option" data-value="Food">🍕 Food & Dining</div>
+                    <div class="dropdown-option" data-value="Shopping">🛍️ Shopping</div>
+                    <div class="dropdown-option" data-value="Travel">🚗 Travel & Transport</div>
+                    <div class="dropdown-option" data-value="Entertainment">🎬 Entertainment</div>
+                    <div class="dropdown-option" data-value="Utilities">💡 Utilities & Bills</div>
+                    <div class="dropdown-option" data-value="Health">🏥 Health & Fitness</div>
+                    <div class="dropdown-option" data-value="Others">📁 Others</div>
+                  </div>
+                  <!-- Visually hidden input for native form validation -->
+                  <input type="text" id="category" required style="opacity: 0; width: 0; height: 0; position: absolute; pointer-events: none;">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="description">Description / Note</label>
+              <input type="text" id="description" required placeholder="What did you buy?" maxlength="50">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+              </div>
+              <div class="form-group btn-container">
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                  <span>Add Expense</span>
+                  <i data-lucide="arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Dynamic Visualization Panel -->
+        <section class="panel chart-panel">
+          <div class="panel-header">
+            <i data-lucide="pie-chart" class="panel-title-icon"></i>
+            <h2>Spending Analysis</h2>
+          </div>
+          <div class="chart-content">
+            <div class="donut-chart-container">
+              <svg id="donutChart" viewBox="0 0 200 200" width="100%" height="100%">
+                <!-- Chart segments dynamically injected here -->
+                <circle cx="100" cy="100" r="70" fill="transparent" stroke="rgba(255,255,255,0.03)" stroke-width="14" />
+                <text x="100" y="95" text-anchor="middle" class="chart-center-label">Spendings</text>
+                <text x="100" y="115" text-anchor="middle" class="chart-center-sub" id="chartCenterVal">$0.00</text>
+              </svg>
+            </div>
+            <div class="chart-legend" id="chartLegend">
+              <!-- Legend items dynamically injected here -->
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right/Main Pane: Filters & Expense History -->
+      <div class="dashboard-right-col">
+        <section class="panel history-panel">
+          <div class="panel-header filter-header">
+            <div class="panel-title-left">
+              <i data-lucide="list" class="panel-title-icon"></i>
+              <h2>Expense History</h2>
+            </div>
+            <!-- Search & Filters Container -->
+            <div class="filters-container">
+              <div class="search-box">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="searchBar" placeholder="Search expenses...">
+              </div>
+              <div class="filter-select-wrapper">
+                <select id="filterCategory">
+                  <option value="All">All Categories</option>
+                  <option value="Food">🍕 Food</option>
+                  <option value="Shopping">🛍️ Shopping</option>
+                  <option value="Travel">🚗 Travel</option>
+                  <option value="Entertainment">🎬 Entertainment</option>
+                  <option value="Utilities">💡 Utilities</option>
+                  <option value="Health">🏥 Health</option>
+                  <option value="Others">📁 Others</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expenses List Container -->
+          <div class="expense-list-container">
+            <div class="list-headers">
+              <span>Expense details</span>
+              <span class="text-right">Amount / Date</span>
+            </div>
+            <ul class="expense-list" id="expenseList">
+              <!-- Expense items injected here dynamically -->
+            </ul>
+            <!-- Empty state template -->
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon-wrapper">
+                <i data-lucide="smile" class="empty-icon"></i>
+              </div>
+              <h3>Start your tracker!</h3>
+              <p>Add your first expense to begin analyzing your habits.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
