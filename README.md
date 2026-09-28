@@ -2,21 +2,7 @@
 
 FinFlow is a simple, modern, and high-fidelity Daily Expense Tracker single-page application. Designed with a dark-mode first glassmorphism UI, it provides real-time transaction logging, dynamic budget analytics, interactive SVG charting, and local data persistence.
 
-## 🚀 How to Run Locally
 
-You can run this application locally using any standard browser. 
-
-1. Clone this repository to your machine:
-   ```bash
-   git clone https://github.com/kamuripravali-lgtm/Daily_Expense_Tracker.git
-   cd Daily_Expense_Tracker
-   ```
-2. Start a local HTTP server using Python:
-   ```bash
-   python -m http.server 8080
-   ```
-3. Open your browser and navigate to:
-   **[http://localhost:8080/](http://localhost:8080/)**
 
 *Alternatively, you can simply double-click the `index.html` file in your system's file explorer to run it directly from the local file system.*
 
