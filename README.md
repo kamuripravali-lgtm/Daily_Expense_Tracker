@@ -3,8 +3,7 @@
 FinFlow is a simple, modern, and high-fidelity Daily Expense Tracker single-page application. Designed with a dark-mode first glassmorphism UI, it provides real-time transaction logging, dynamic budget analytics, interactive SVG charting, and local data persistence.
 
 
-
-*Alternatively, you can simply double-click the `index.html` file in your system's file explorer to run it directly from the local file system.*
+you can simply double-click the `index.html` file in your system's file explorer to run it directly from the local file system.*
 
 ---
 
